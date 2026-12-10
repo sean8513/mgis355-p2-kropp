@@ -1,0 +1,116 @@
+{
+  "features": [
+    "ydstogo",
+    "yardline_100",
+    "game_seconds_remaining",
+    "score_differential",
+    "posteam_timeouts_remaining",
+    "pos_spread",
+    "total_line",
+    "temp_f",
+    "wind_f",
+    "pass_call",
+    "shotgun",
+    "no_huddle",
+    "home",
+    "indoor",
+    "weather_missing",
+    "postseason",
+    "grass"
+  ],
+  "num": [
+    "ydstogo",
+    "yardline_100",
+    "game_seconds_remaining",
+    "score_differential",
+    "posteam_timeouts_remaining",
+    "pos_spread",
+    "total_line",
+    "temp_f",
+    "wind_f"
+  ],
+  "bin": [
+    "pass_call",
+    "shotgun",
+    "no_huddle",
+    "home",
+    "indoor",
+    "weather_missing",
+    "postseason",
+    "grass"
+  ],
+  "threshold": 0.48720664208232445,
+  "cost_fp": 2.246,
+  "cost_fn": 2.364,
+  "train_rate": 0.5231,
+  "test_rate": 0.5663,
+  "band_rate": {
+    "1": 0.667,
+    "2": 0.5674,
+    "3": 0.5024,
+    "4-5": 0.4718,
+    "6-10": 0.3531,
+    "11+": 0.2009
+  },
+  "results": {
+    "Baseline 1 (base rate)": {
+      "log loss": 0.688,
+      "AUC": 0.5,
+      "accuracy @0.5": 0.566
+    },
+    "Baseline 2 (yards-to-go table)": {
+      "log loss": 0.641,
+      "AUC": 0.66,
+      "accuracy @0.5": 0.637
+    },
+    "Logistic regression": {
+      "log loss": 0.636,
+      "AUC": 0.672,
+      "accuracy @0.5": 0.644
+    },
+    "Gradient boosting": {
+      "log loss": 0.636,
+      "AUC": 0.673,
+      "accuracy @0.5": 0.631
+    }
+  },
+  "ranges": {
+    "ydstogo": [
+      1.0,
+      43.0
+    ],
+    "yardline_100": [
+      1.0,
+      99.0
+    ],
+    "game_seconds_remaining": [
+      1.0,
+      3550.0
+    ],
+    "score_differential": [
+      -50.0,
+      42.0
+    ],
+    "posteam_timeouts_remaining": [
+      0.0,
+      3.0
+    ],
+    "pos_spread": [
+      -22.0,
+      20.5
+    ],
+    "total_line": [
+      28.5,
+      63.5
+    ],
+    "temp_f": [
+      -4.0,
+      93.0
+    ],
+    "wind_f": [
+      0.0,
+      71.0
+    ]
+  },
+  "temp_median": 67.5
+}
