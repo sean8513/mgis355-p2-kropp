@@ -53,7 +53,7 @@ with tab_predict:
     c1, c2, c3 = st.columns(3)
     with c1:
         ydstogo = st.number_input("Yards to go", min_value=1, max_value=20, value=2, step=1)
-        yardline = st.slider("Yards from the opponent's end zone", 1, 99, 45)
+        yardline = st.number_input("Yards from the opponent's end zone", min_value=1, max_value=99, value=45, step=1)
         call = st.radio("Planned call", ["Run", "Pass"], horizontal=True)
         shotgun = st.checkbox("Shotgun formation", value=(call == "Pass"))
         no_huddle = st.checkbox("No huddle", value=False)
