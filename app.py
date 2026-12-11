@@ -65,8 +65,13 @@ with tab_predict:
         postseason = st.checkbox("Playoff game", value=False)
     with c3:
         home = st.radio("Offense is", ["Home", "Away"], horizontal=True)
-        spread = st.slider("Pre-game spread for the offense (negative = favored)", -20.0, 20.0, 0.0, step=0.5)
-        total = st.slider("Pre-game total (over/under)", 35.0, 60.0, 45.0, step=0.5)
+        lines_unknown = st.checkbox("Betting lines not known", value=False,
+                                    help="Uses an even spread (0) and the typical total (45), the training median.")
+        spread = st.slider("Pre-game spread for the offense (negative = favored)", -20.0, 20.0, 0.0, step=0.5,
+                           disabled=lines_unknown)
+        total = st.slider("Pre-game total (over/under)", 35.0, 60.0, 45.0, step=0.5, disabled=lines_unknown)
+        if lines_unknown:
+            spread, total = 0.0, 45.0
         venue = st.radio("Venue", ["Outdoors", "Indoors (dome or closed roof)"])
         if venue == "Outdoors":
             temp = st.slider("Temperature (°F)", 0, 95, 55)
@@ -109,6 +114,8 @@ with tab_predict:
         f"teams converted at that distance in 2016–2023. That is {pts(gap)} "
         f"{'above' if go else 'below'} the {T0:.0%} threshold, so the model says **{'go for it' if go else 'kick'}**."
         + (" The margin is small enough that the call should rest on the coach's own read." if gap < 5 else "")
+        + (" The betting lines were not entered, so the model assumed an even game with a typical total; for a "
+           "high-scoring offense the true chance is likely a few points higher." if lines_unknown else "")
     )
     st.caption(
         "The model predicts whether the attempt converts. It does not value a field goal or punt from this spot, "
@@ -185,6 +192,7 @@ with tab_limits:
         "punt from that spot, which the single threshold only averages.\n"
         "- **Conversion rates rose in 2024–2025** (56.6% against 52.3% in training). The model was not refit for that, "
         "so it is likely to be a little low on recent seasons.\n"
-        "- **Regular season and playoffs, 2016–2025, NFL only.** Overtime situations were not separated out."
+        "- **NFL only, 2016–2025.** Do not use it for college or high school games: distances, kicking ranges and "
+        "conversion rates differ, and none of those games are in the training data. Overtime was not separated out."
     )
     st.caption("Data: nflverse play-by-play (CC BY 4.0). Real data, not synthetic.")
