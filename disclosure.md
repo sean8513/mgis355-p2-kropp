@@ -4,7 +4,7 @@
 
 **What the agent did.** Claude (Anthropic) wrote the checkpoint code from my step comments. For the final submission it wrote the code based on the comments provided. It suggested pricing the two mistakes in expected points from nflverse EPA and flipping the spread for away teams.
 
-**What I did.** I chose the dataset and wrote the comments as well as deploying and developing the streamlit app.
+**What I did.** I chose the dataset and wrote the comments as well as deploying and developing framework for the streamlit app.
 
 **Where I overrode it.** I overrode its pregame spread allowing it to be optional for the app.
 
